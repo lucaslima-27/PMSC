@@ -20,3 +20,9 @@ void retirar_enter(char *str)
 {
     *(str+strlen(str)-1) = '\0';
 }
+
+void mostrar_mensagem(char *mensagem)
+{
+    printf("\n*** %s ***\n", mensagem);
+    getchar();
+}
