@@ -2,7 +2,6 @@
 #include "../include/utils.h"
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 void inicializar_lista_viaturas(controle_lista_viaturas_t *viaturas)
 {
@@ -16,13 +15,46 @@ void inicializar_lista_ocorrencias(controle_lista_ocorrencias_t *ocorrencias)
     ocorrencias->ultimo   = NULL;
 }
 
-viatura_t criar_nova_viatura(void)
+uint16_t proximo_codigo_viatura(controle_lista_viaturas_t *lista)
+{
+    no_viatura_t *no = lista->primeiro;
+    uint16_t maior = 0;
+
+    while (no)
+    {
+        if (no->viatura.codigo > maior)
+        {
+            maior = no->viatura.codigo;
+        }
+        no = no->prox;
+    }
+
+    return maior + 1;
+}
+
+uint16_t proximo_codigo_ocorrencia(controle_lista_ocorrencias_t *lista)
+{
+    no_ocorrencia_t *no = lista->primeiro;
+    uint16_t maior = 0;
+
+    while (no)
+    {
+        if (no->ocorrencia.codigo > maior)
+        {
+            maior = no->ocorrencia.codigo;
+        }
+        no = no->prox;
+    }
+
+    return maior + 1;
+}
+
+viatura_t criar_nova_viatura(controle_lista_viaturas_t *lista)
 {
     viatura_t viatura;
 
-    printf("Codigo.............: ");
-    scanf("%hu", &viatura.codigo);
-    getchar();
+    viatura.codigo = proximo_codigo_viatura(lista);
+    printf("Codigo.............: %hu\n", viatura.codigo);
 
     printf("Tipo (Carro/Moto)..: ");
     fgets(viatura.tipo, T_STR, stdin);
@@ -52,13 +84,12 @@ viatura_t criar_nova_viatura(void)
     return viatura;
 }
 
-ocorrencia_t criar_nova_ocorrencia(void)
+ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencias_t *lista)
 {
     ocorrencia_t ocorrencia;
 
-    printf("Codigo.............: ");
-    scanf("%hu", &ocorrencia.codigo);
-    getchar();
+    ocorrencia.codigo = proximo_codigo_ocorrencia(lista);
+    printf("Codigo.............: %hu\n", ocorrencia.codigo);
 
     printf("Tipo...............: ");
     fgets(ocorrencia.tipo, T_STR, stdin);
@@ -66,7 +97,7 @@ ocorrencia_t criar_nova_ocorrencia(void)
     formatar_maiuscula(ocorrencia.tipo);
 
     printf("Data (DD MM AAAA)..: ");
-    scanf("%hhu/%hhu/%hu", &ocorrencia.data.dia, &ocorrencia.data.mes, &ocorrencia.data.ano);
+    scanf("%hhu %hhu %hu", &ocorrencia.data.dia, &ocorrencia.data.mes, &ocorrencia.data.ano);
     getchar();
 
     printf("Nome registrante...: ");
@@ -130,89 +161,6 @@ void inserir_no_lista_ocorrencia(controle_lista_ocorrencias_t *lista, no_ocorren
     }
 }
 
-void exibir_viatura(viatura_t viatura)
-{
-    printf("----------------------------------------\n");
-    printf("Codigo.........: %hu\n", viatura.codigo);
-    printf("Tipo...........: %s\n", viatura.tipo);
-    printf("Fabricante.....: %s\n", viatura.fabricante);
-    printf("Modelo.........: %s\n", viatura.modelo);
-    printf("Ano fabricacao.: %hu\n", viatura.ano_fabricacao);
-    printf("Valor aquisicao: R$ %.2f\n", viatura.valor_aquisicao);
-
-    if (viatura.status)
-    {
-        printf("Status.........: ATIVA\n");
-    }
-    else
-    {
-        printf("Status.........: BAIXADA\n");
-    }
-}
-
-void listar_todas_viaturas(controle_lista_viaturas_t *lista)
-{
-    no_viatura_t *no = lista->primeiro;
-
-    if (!no)
-    {
-        printf("Nenhuma viatura cadastrada.\n");
-        return;
-    }
-
-    while (no)
-    {
-        exibir_viatura(no->viatura);
-        no = no->prox;
-    }
-}
-
-void listar_viaturas_ativas(controle_lista_viaturas_t *lista)
-{
-    no_viatura_t *no = lista->primeiro;
-    bool encontrou = false;
-
-    while (no)
-    {
-        if (no->viatura.status)
-        {
-            exibir_viatura(no->viatura);
-            encontrou = true;
-        }
-        no = no->prox;
-    }
-
-    if (!encontrou)
-    {
-        printf("Nenhuma viatura ativa encontrada.\n");
-    }
-}
-
-void listar_viaturas_por_modelo(controle_lista_viaturas_t *lista, const char *modelo)
-{
-    no_viatura_t *no = lista->primeiro;
-    bool encontrou = false;
-    string modelo_busca;
-
-    snprintf(modelo_busca, T_STR, "%s", modelo);
-    formatar_maiuscula(modelo_busca);
-
-    while (no)
-    {
-        if (strcmp(no->viatura.modelo, modelo_busca) == 0)
-        {
-            exibir_viatura(no->viatura);
-            encontrou = true;
-        }
-        no = no->prox;
-    }
-
-    if (!encontrou)
-    {
-        printf("Nenhuma viatura encontrada para o modelo \"%s\".\n", modelo_busca);
-    }
-}
-
 no_viatura_t *buscar_viatura_por_codigo(controle_lista_viaturas_t *lista, uint16_t codigo)
 {
     no_viatura_t *no = lista->primeiro;
@@ -242,86 +190,6 @@ bool dar_baixa_viatura(controle_lista_viaturas_t *lista, uint16_t codigo)
     return true;
 }
 
-void exibir_ocorrencia(ocorrencia_t ocorrencia)
-{
-    printf("----------------------------------------\n");
-    printf("Codigo...........: %hu\n", ocorrencia.codigo);
-    printf("Tipo.............: %s\n", ocorrencia.tipo);
-    printf("Data.............: %02hhu/%02hhu/%04hu\n",
-           ocorrencia.data.dia, ocorrencia.data.mes, ocorrencia.data.ano);
-    printf("Registrante......: %s\n", ocorrencia.nome_registrante);
-
-    if (ocorrencia.status)
-    {
-        printf("Status...........: ATENDIDA\n");
-        printf("Viatura responsav: %hu\n", ocorrencia.codigo_viatura);
-    }
-    else
-    {
-        printf("Status...........: PENDENTE\n");
-        printf("Viatura responsav: N/A\n");
-    }
-}
-
-void listar_todas_ocorrencias(controle_lista_ocorrencias_t *lista)
-{
-    no_ocorrencia_t *no = lista->primeiro;
-
-    if (!no)
-    {
-        printf("Nenhuma ocorrencia cadastrada.\n");
-        return;
-    }
-
-    while (no)
-    {
-        exibir_ocorrencia(no->ocorrencia);
-        no = no->prox;
-    }
-}
-
-void listar_ocorrencias_atendidas(controle_lista_ocorrencias_t *lista)
-{
-    no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
-
-    while (no)
-    {
-        if (no->ocorrencia.status)
-        {
-            exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
-        }
-        no = no->prox;
-    }
-
-    if (!encontrou)
-    {
-        printf("Nenhuma ocorrencia atendida encontrada.\n");
-    }
-}
-
-void listar_ocorrencias_pendentes(controle_lista_ocorrencias_t *lista)
-{
-    no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
-
-    while (no)
-    {
-        if (!no->ocorrencia.status)
-        {
-            exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
-        }
-        no = no->prox;
-    }
-
-    if (!encontrou)
-    {
-        printf("Nenhuma ocorrencia pendente encontrada.\n");
-    }
-}
-
 no_ocorrencia_t *buscar_ocorrencia_por_codigo(controle_lista_ocorrencias_t *lista, uint16_t codigo)
 {
     no_ocorrencia_t *no = lista->primeiro;
@@ -338,27 +206,40 @@ no_ocorrencia_t *buscar_ocorrencia_por_codigo(controle_lista_ocorrencias_t *list
     return NULL;
 }
 
-void consultar_ocorrencias_por_tipo(controle_lista_ocorrencias_t *lista, const char *tipo)
+bool atender_ocorrencia(controle_lista_ocorrencias_t *ocorrencias,
+                        controle_lista_viaturas_t *viaturas,
+                        uint16_t codigo_ocorrencia,
+                        uint16_t codigo_viatura)
 {
-    no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
-    string tipo_busca;
+    no_ocorrencia_t *no_oc = buscar_ocorrencia_por_codigo(ocorrencias, codigo_ocorrencia);
+    no_viatura_t *no_vt = buscar_viatura_por_codigo(viaturas, codigo_viatura);
 
-    snprintf(tipo_busca, T_STR, "%s", tipo);
-    formatar_maiuscula(tipo_busca);
-
-    while (no)
+    if (!no_oc)
     {
-        if (strcmp(no->ocorrencia.tipo, tipo_busca) == 0)
-        {
-            exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
-        }
-        no = no->prox;
+        printf("Ocorrencia nao encontrada.\n");
+        return false;
     }
 
-    if (!encontrou)
+    if (no_oc->ocorrencia.status)
     {
-        printf("Nenhuma ocorrencia do tipo \"%s\" encontrada.\n", tipo_busca);
+        printf("Essa ocorrencia ja foi atendida.\n");
+        return false;
     }
+
+    if (!no_vt)
+    {
+        printf("Viatura nao encontrada.\n");
+        return false;
+    }
+
+    if (!no_vt->viatura.status)
+    {
+        printf("A viatura informada esta baixada e nao pode atender.\n");
+        return false;
+    }
+
+    no_oc->ocorrencia.codigo_viatura = codigo_viatura;
+    no_oc->ocorrencia.status = true;
+
+    return true;
 }

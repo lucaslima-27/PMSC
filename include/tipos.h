@@ -17,7 +17,7 @@ typedef struct data
 
 typedef struct viatura
 {
-    uint16_t codigo;
+    uint8_t codigo;
     string tipo;
     string fabricante;
     string modelo;
@@ -28,12 +28,12 @@ typedef struct viatura
 
 typedef struct ocorrencia
 {
-    uint16_t codigo;
+    uint8_t codigo;
     string tipo;
     data_t data;
     string nome_registrante;
     bool status;
-    uint16_t codigo_viatura;
+    uint8_t codigo_viatura;
 } ocorrencia_t;
 
 typedef struct no_viatura

@@ -34,7 +34,8 @@ int menu_viaturas(void)
     printf("4. Listar viaturas por modelo\n");
     printf("5. Dar baixa em uma viatura\n");
     printf("6. Consultar viatura pelo código\n");
-    printf("7. Exportação de dados\n");
+    printf("7. Excluir viatura\n");
+    printf("8. Exportação de dados\n");
     printf("0. Voltar ao menu principal\n");
     printf("Selecione a operação desejada: ");
     scanf("%i", &opc);
@@ -59,7 +60,8 @@ int menu_ocorrencias(void)
     printf("4. Listar ocorrências pendentes\n");
     printf("5. Consultar ocorrência por código\n");
     printf("6. Consultar ocorrência por tipo\n");
-    printf("7. Exportação de dados\n");
+    printf("7. Excluir ocorrência\n");
+    printf("8. Exportação de dados\n");
     printf("0. Voltar ao menu principal\n");
     printf("Selecione a operação desejada: ");
     scanf("%i", &opc);
