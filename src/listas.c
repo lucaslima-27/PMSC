@@ -161,20 +161,24 @@ void inserir_no_lista_ocorrencia(controle_lista_ocorrencias_t *lista, no_ocorren
     }
 }
 
-no_viatura_t *buscar_viatura_por_codigo(controle_lista_viaturas_t *lista, uint16_t codigo)
+no_viatura_t *buscar_viatura_rec(no_viatura_t *no, uint16_t codigo)
 {
-    no_viatura_t *no = lista->primeiro;
-
-    while (no != NULL)
+    if (no == NULL)
     {
-        if (no->viatura.codigo == codigo)
-        {
-            return no;
-        }
-        no = no->prox;
+        return NULL;
     }
 
-    return NULL;
+    if (no->viatura.codigo == codigo)
+    {
+        return no;
+    }
+
+    return buscar_viatura_rec(no->prox, codigo);
+}
+
+no_viatura_t *buscar_viatura_por_codigo(controle_lista_viaturas_t *lista, uint16_t codigo)
+{
+    return buscar_viatura_rec(lista->primeiro, codigo);
 }
 
 int dar_baixa_viatura(controle_lista_viaturas_t *lista, uint16_t codigo)

@@ -20,6 +20,7 @@ void inserir_no_lista_viatura(controle_lista_viaturas_t *lista, no_viatura_t *no
 void inserir_no_lista_ocorrencia(controle_lista_ocorrencias_t *lista, no_ocorrencia_t *no_ocorrencia);
 
 int dar_baixa_viatura(controle_lista_viaturas_t *lista, uint16_t codigo);
+no_viatura_t *buscar_viatura_rec(no_viatura_t *no, uint16_t codigo);
 no_viatura_t *buscar_viatura_por_codigo(controle_lista_viaturas_t *lista, uint16_t codigo);
 
 no_ocorrencia_t *buscar_ocorrencia_por_codigo(controle_lista_ocorrencias_t *lista, uint16_t codigo);
