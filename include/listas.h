@@ -1,7 +1,6 @@
 #ifndef LISTAS_H
 #define LISTAS_H
 
-#include <stdbool.h>
 #include <stdint.h>
 #include "tipos.h"
 
@@ -20,14 +19,22 @@ no_ocorrencia_t *criar_novo_no_ocorrencia(ocorrencia_t ocorrencia);
 void inserir_no_lista_viatura(controle_lista_viaturas_t *lista, no_viatura_t *no_viatura);
 void inserir_no_lista_ocorrencia(controle_lista_ocorrencias_t *lista, no_ocorrencia_t *no_ocorrencia);
 
-bool dar_baixa_viatura(controle_lista_viaturas_t *lista, uint16_t codigo);
+int dar_baixa_viatura(controle_lista_viaturas_t *lista, uint16_t codigo);
 no_viatura_t *buscar_viatura_por_codigo(controle_lista_viaturas_t *lista, uint16_t codigo);
 
 no_ocorrencia_t *buscar_ocorrencia_por_codigo(controle_lista_ocorrencias_t *lista, uint16_t codigo);
 
-bool atender_ocorrencia(controle_lista_ocorrencias_t *ocorrencias,
-                        controle_lista_viaturas_t *viaturas,
-                        uint16_t codigo_ocorrencia,
-                        uint16_t codigo_viatura);
+int atender_ocorrencia(controle_lista_ocorrencias_t *ocorrencias,
+                       controle_lista_viaturas_t *viaturas,
+                       uint16_t codigo_ocorrencia,
+                       uint16_t codigo_viatura);
+            
+no_ocorrencia_t *localizar_anterior_ocorrencia(no_ocorrencia_t *no, no_ocorrencia_t *lista);
+no_viatura_t *localizar_anterior_viatura(no_viatura_t *no, no_viatura_t *lista);
+
+int excluir_ocorrencia(controle_lista_ocorrencias_t *lista, uint16_t codigo);
+int excluir_viatura(controle_lista_viaturas_t *lista_viaturas,
+                    controle_lista_ocorrencias_t *lista_ocorrencias,
+                    uint16_t codigo);
 
 #endif

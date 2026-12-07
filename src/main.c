@@ -4,7 +4,6 @@
 #include "../include/utils.h"
 #include "../include/relatorios.h"
 #include "../include/arquivos.h"
-#include "../include/relatorios.h"
 
 int main()
 {
@@ -78,7 +77,15 @@ int main()
                                     exibir_viatura(viatura_encontrada->viatura);
                                     mostrar_mensagem("Pressione ENTER para continuar");
                                     break;
-                            case 7: 
+                            case 7: limpar_tela();
+                                    printf("Codigo da viatura para excluir? ");
+                                    scanf("%hu", &codigo_busca);
+                                    getchar();
+                                    if (excluir_viatura(&lista_viaturas, &lista_ocorrencias, codigo_busca)) {
+                                        mostrar_mensagem("Viatura e ocorrencias vinculadas excluidas. Pressione ENTER para continuar");
+                                    } else {
+                                        mostrar_mensagem("Viatura nao encontrada. Pressione ENTER para continuar");
+                                    }
                                     break;
 
                             case 8: do
@@ -150,7 +157,16 @@ int main()
                                     mostrar_mensagem("Pressione ENTER para continuar");
                                     break;
 
-                            case 7: break;
+                            case 7: limpar_tela();
+                                    printf("Codigo da ocorrencia para excluir? ");
+                                    scanf("%hu", &codigo_busca);
+                                    getchar();
+                                    if (excluir_ocorrencia(&lista_ocorrencias, codigo_busca)) {
+                                        mostrar_mensagem("Ocorrencia excluida com sucesso. Pressione ENTER para continuar");
+                                    } else {
+                                        mostrar_mensagem("Ocorrencia nao encontrada. Pressione ENTER para continuar");
+                                    }
+                                    break;
 
                             case 8: do
                                         {
@@ -183,7 +199,7 @@ int main()
             case 3: do{
                         limpar_tela();
                         opc_menu_atendimento = menu_atendimento();
-                        
+
                             switch (opc_menu_atendimento) {
                             case 1: limpar_tela();
                                     printf("Codigo da ocorrencia pendente? ");
@@ -245,7 +261,7 @@ int main()
     } while (opc_menu_principal != 0);
 
     salvar_dados_viaturas(lista_viaturas.primeiro);
-salvar_dados_ocorrencias(lista_ocorrencias.primeiro);
+    salvar_dados_ocorrencias(lista_ocorrencias.primeiro);
 
     return 0;
 }

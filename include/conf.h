@@ -1,6 +1,8 @@
 #ifndef CONF_H
 #define CONF_H
 
+#define T_STR 100
+
 #define ARQ_VIATURAS     "./arquivos/viaturas.bin"
 #define ARQ_OCORRENCIAS  "./arquivos/ocorrencias.bin"
 

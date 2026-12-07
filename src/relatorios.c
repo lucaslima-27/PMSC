@@ -31,13 +31,13 @@ void listar_todas_viaturas(controle_lista_viaturas_t *lista)
 {
     no_viatura_t *no = lista->primeiro;
 
-    if (!no)
+    if (no == NULL)
     {
         printf("Nenhuma viatura cadastrada.\n");
         return;
     }
 
-    while (no)
+    while (no != NULL)
     {
         exibir_viatura(no->viatura);
         no = no->prox;
@@ -47,44 +47,44 @@ void listar_todas_viaturas(controle_lista_viaturas_t *lista)
 void listar_viaturas_ativas(controle_lista_viaturas_t *lista)
 {
     no_viatura_t *no = lista->primeiro;
-    bool encontrou = false;
+    int encontrou = 0;
 
-    while (no)
+    while (no != NULL)
     {
         if (no->viatura.status)
         {
             exibir_viatura(no->viatura);
-            encontrou = true;
+            encontrou = 1;
         }
         no = no->prox;
     }
 
-    if (!encontrou)
+    if (encontrou == 0)
     {
         printf("Nenhuma viatura ativa encontrada.\n");
     }
 }
 
-void listar_viaturas_por_modelo(controle_lista_viaturas_t *lista, const char *modelo)
+void listar_viaturas_por_modelo(controle_lista_viaturas_t *lista, char *modelo)
 {
     no_viatura_t *no = lista->primeiro;
-    bool encontrou = false;
+    int encontrou = 0;
     string modelo_busca;
 
     strcpy(modelo_busca, modelo);
     formatar_maiuscula(modelo_busca);
 
-    while (no)
+    while (no != NULL)
     {
         if (strcmp(no->viatura.modelo, modelo_busca) == 0)
         {
             exibir_viatura(no->viatura);
-            encontrou = true;
+            encontrou = 1;
         }
         no = no->prox;
     }
 
-    if (!encontrou)
+    if (encontrou == 0)
     {
         printf("Nenhuma viatura encontrada para o modelo \"%s\".\n", modelo_busca);
     }
@@ -120,13 +120,13 @@ void listar_todas_ocorrencias(controle_lista_ocorrencias_t *lista)
 {
     no_ocorrencia_t *no = lista->primeiro;
 
-    if (!no)
+    if (no == NULL)
     {
         printf("Nenhuma ocorrencia cadastrada.\n");
         return;
     }
 
-    while (no)
+    while (no != NULL)
     {
         exibir_ocorrencia(no->ocorrencia);
         no = no->prox;
@@ -136,19 +136,19 @@ void listar_todas_ocorrencias(controle_lista_ocorrencias_t *lista)
 void listar_ocorrencias_atendidas(controle_lista_ocorrencias_t *lista)
 {
     no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
+    int encontrou = 0;
 
-    while (no)
+    while (no != NULL)
     {
         if (no->ocorrencia.status)
         {
             exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
+            encontrou = 1;
         }
         no = no->prox;
     }
 
-    if (!encontrou)
+    if (encontrou == 0)
     {
         printf("Nenhuma ocorrencia atendida encontrada.\n");
     }
@@ -157,44 +157,44 @@ void listar_ocorrencias_atendidas(controle_lista_ocorrencias_t *lista)
 void listar_ocorrencias_pendentes(controle_lista_ocorrencias_t *lista)
 {
     no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
+    int encontrou = 0;
 
-    while (no)
+    while (no != NULL)
     {
         if (!no->ocorrencia.status)
         {
             exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
+            encontrou = 1;
         }
         no = no->prox;
     }
 
-    if (!encontrou)
+    if (encontrou == 0)
     {
         printf("Nenhuma ocorrencia pendente encontrada.\n");
     }
 }
 
-void consultar_ocorrencias_por_tipo(controle_lista_ocorrencias_t *lista, const char *tipo)
+void consultar_ocorrencias_por_tipo(controle_lista_ocorrencias_t *lista, char *tipo)
 {
     no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
+    int encontrou = 0;
     string tipo_busca;
 
     strcpy(tipo_busca, tipo);
     formatar_maiuscula(tipo_busca);
 
-    while (no)
+    while (no != NULL)
     {
         if (strcmp(no->ocorrencia.tipo, tipo_busca) == 0)
         {
             exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
+            encontrou = 1;
         }
         no = no->prox;
     }
 
-    if (!encontrou)
+    if (encontrou == 0)
     {
         printf("Nenhuma ocorrencia do tipo \"%s\" encontrada.\n", tipo_busca);
     }
@@ -203,44 +203,44 @@ void consultar_ocorrencias_por_tipo(controle_lista_ocorrencias_t *lista, const c
 void listar_ocorrencias_atendidas_por_viatura(controle_lista_ocorrencias_t *lista, uint16_t codigo_viatura)
 {
     no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
+    int encontrou = 0;
 
-    while (no)
+    while (no != NULL)
     {
         if (no->ocorrencia.status && no->ocorrencia.codigo_viatura == codigo_viatura)
         {
             exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
+            encontrou = 1;
         }
         no = no->prox;
     }
 
-    if (!encontrou)
+    if (encontrou == 0)
     {
         printf("Nenhuma ocorrencia atendida pela viatura %hu.\n", codigo_viatura);
     }
 }
 
-void listar_ocorrencias_atendidas_por_tipo(controle_lista_ocorrencias_t *lista, const char *tipo)
+void listar_ocorrencias_atendidas_por_tipo(controle_lista_ocorrencias_t *lista, char *tipo)
 {
     no_ocorrencia_t *no = lista->primeiro;
-    bool encontrou = false;
+    int encontrou = 0;
     string tipo_busca;
 
     strcpy(tipo_busca, tipo);
     formatar_maiuscula(tipo_busca);
 
-    while (no)
+    while (no != NULL)
     {
         if (no->ocorrencia.status && strcmp(no->ocorrencia.tipo, tipo_busca) == 0)
         {
             exibir_ocorrencia(no->ocorrencia);
-            encontrou = true;
+            encontrou = 1;
         }
         no = no->prox;
     }
 
-    if (!encontrou)
+    if (encontrou == 0)
     {
         printf("Nenhuma ocorrencia atendida do tipo \"%s\".\n", tipo_busca);
     }
@@ -249,7 +249,7 @@ void listar_ocorrencias_atendidas_por_tipo(controle_lista_ocorrencias_t *lista, 
 void listar_ocorrencias_atend_data(controle_lista_ocorrencias_t *lista)
 {
     uint16_t dia, mes, ano, dia_2, mes_2, ano_2;
-    uint16_t flag_encontrado = 0;
+    uint16_t encontrou = 0;
     no_ocorrencia_t *no = lista->primeiro;
 
     printf("Informe um intervalo de data:\n");
@@ -261,7 +261,7 @@ void listar_ocorrencias_atend_data(controle_lista_ocorrencias_t *lista)
     scanf("%hu/%hu/%hu", &dia_2, &mes_2, &ano_2);
     getchar();
 
-    while (no)
+    while (no != NULL)
     {
         uint16_t d = no->ocorrencia.data.dia;
         uint16_t m = no->ocorrencia.data.mes;
@@ -272,19 +272,19 @@ void listar_ocorrencias_atend_data(controle_lista_ocorrencias_t *lista)
 
         if (no->ocorrencia.status && maior_ou_igual_inicio && menor_ou_igual_fim)
         {
-            if (flag_encontrado == 0)
+            if (encontrou == 0)
             {
                 printf("\nOcorrencias atendidas do intervalo de %hu/%hu/%hu a %hu/%hu/%hu:\n\n",
                        dia, mes, ano, dia_2, mes_2, ano_2);
             }
             exibir_ocorrencia(no->ocorrencia);
-            flag_encontrado++;
+            encontrou++;
         }
 
         no = no->prox;
     }
 
-    if (flag_encontrado == 0)
+    if (encontrou == 0)
     {
         printf("\nNenhuma ocorrencia atendida do intervalo de %hu/%hu/%hu a %hu/%hu/%hu foi encontrada.\n\n",
                dia, mes, ano, dia_2, mes_2, ano_2);
